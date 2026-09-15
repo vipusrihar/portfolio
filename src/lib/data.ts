@@ -20,7 +20,7 @@ export const profile = {
   gpa: "3.7370",
   location: "Sri Lanka",
   email: "vipusrihar@gmail.com",
-  resumeUrl: "/Vipusa_CV.pdf",
+  resumeUrl: "/VIPUSA_SRIHARAN_CV.pdf",
   avatarUrl: "/images/profile.jpeg",
   githubUsername: "vipusrihar",
   social: [
