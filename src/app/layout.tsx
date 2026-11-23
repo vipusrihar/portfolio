@@ -3,7 +3,7 @@ import { profile } from "@/lib/data";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `${profile.name} | Software Developer Intern`,
+  title: `${profile.name} | Full-Stack Developer Intern`,
   description: profile.shortIntro,
 };
 

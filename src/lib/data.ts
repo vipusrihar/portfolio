@@ -8,7 +8,7 @@ export const profile = {
   name: "Vipusa Sriharan",
   headline: "Building Reliable Software,\nOne System at a Time.",
   roles: [
-    "Software Developer Intern",
+    "Full-Stack Developer Intern",
     "Backend Developer",
     "Cloud Enthusiast",
     "DevOps Learner",
@@ -53,24 +53,26 @@ export const stats = [
 
 // ── About ───────────────────────────────────────────────────────────────
 
+
 export const aboutCards = [
   {
     title: "Who I Am",
-    body: "A fourth-year Software Engineering undergraduate at the University of Kelaniya, currently working as a Software Developer Intern. I care most about what happens behind the response - data modelling, auth, and the systems that keep an application honest under load.",
+    body: "A fourth-year Software Engineering undergraduate at the University of Kelaniya with hands-on experience in full-stack development. I enjoy building reliable software, particularly backend systems, REST APIs, database solutions, and secure application architectures.",
   },
   {
     title: "Journey",
-    body: "Started with the fundamentals in 2023, moved into backend development with Spring Boot and REST APIs, branched into React Native for mobile, and am now applying all of it in a professional internship building enterprise web applications.",
+    body: "Started my software engineering journey in 2023 by building a foundation in programming and software development. Gradually moved into full-stack development, working with Java, Spring Boot, React, and databases, while gaining practical industry experience developing enterprise web applications.",
   },
   {
     title: "Current Focus",
-    body: "Backend architecture and cloud infrastructure - Spring Boot services, containerization with Docker, CI/CD pipelines, and a final-year research project applying machine learning to system performance.",
+    body: "Currently focused on backend engineering, system architecture, and cloud technologies. I am strengthening my skills in Spring Boot, software testing, Docker, and CI/CD while developing DocuMind AI and contributing to OneCare. I am also working on a final-year research project focused on machine learning for proactive web application performance optimization.",
   },
   {
     title: "Career Goals",
-    body: "To grow into a backend or platform engineering role where I can design systems that scale - with a long-term interest in distributed systems, cloud architecture, and engineering leadership.",
+    body: "Aspiring to become a skilled backend or full-stack software engineer, with a focus on designing secure, maintainable, and scalable applications. I aim to deepen my knowledge of distributed systems, cloud infrastructure, and software architecture while continuously growing as an engineer.",
   },
 ] as const;
+
 
 export type TimelineMilestone = {
   year: string;
@@ -80,7 +82,7 @@ export type TimelineMilestone = {
 export const aboutTimeline: TimelineMilestone[] = [
   { year: "2023", title: "Started Software Engineering" },
   { year: "2024", title: "FullStack Development" },
-  { year: "2025", title: "Mobile Development · Software Developer Intern" },
+  { year: "2025", title: "Mobile Development · Full-Stack Developer Intern" },
   { year: "2026", title: "OneCare · ML Research" },
 ];
 
@@ -97,10 +99,10 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
-    role: "Software Developer Intern",
+    role: "Full-Stack Developer Intern",
     company: "CyberMasSolutions",
-    period: "2025 Oct - Present",
-    current: true,
+    period: "2025 Oct - 2026 Apr",
+    current: false,
     responsibilities: [
       "Develop full-stack HR and payroll management features",
       "Build and maintain REST APIs and backend business logic",
@@ -213,12 +215,13 @@ export const projects: Project[] = [
     summary:
       "Enterprise healthcare management platform supporting doctors, pharmacists, administrators, and patients.",
     features: [
-      "JWT authentication",
-      "Role-based access control",
-      "Appointment management",
-      "Electronic medical records",
-      "Prescription management",
-      "CI/CD pipeline with Docker",
+      "Spring Boot backend architecture and REST API development.",
+      "Authentication and role-based access control.",
+      "Prescription and billing modules.",
+      "Patient booking and clinic configuration.",
+      "Docker-based infrastructure.",
+      "CI/CD pipeline implementation and deployment.",
+      "Integration across backend and frontend services."
     ],
     contribution: [
       "Backend development",
@@ -502,7 +505,7 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
-    title: "Software Developer Intern",
+    title: "Full-Stack Developer Intern",
     description: "Selected for a professional internship developing enterprise web applications.",
   },
   {
