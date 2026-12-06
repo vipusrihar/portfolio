@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/lib/data";
+import { motion, AnimatePresence } from "framer-motion";
 
 export function Nav() {
   const [activeId, setActiveId] = useState<string>("home");
@@ -36,9 +37,8 @@ export function Nav() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors ${
-        scrolled ? "glass-card border-b" : "border-b border-transparent"
-      }`}
+      className={`sticky top-0 z-50 transition-colors ${scrolled ? "glass-card border-b" : "border-b border-transparent"
+        }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="#home" className="font-display text-lg font-semibold text-text-primary">
@@ -53,13 +53,17 @@ export function Nav() {
               <a
                 key={link.id}
                 href={`#${link.id}`}
-                className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
-                  active
-                    ? "bg-primary/15 text-secondary"
-                    : "text-text-secondary hover:text-text-primary"
-                }`}
+                className={`relative rounded-full px-3 py-1.5 text-sm transition-colors ${active ? "text-secondary" : "text-text-secondary hover:text-text-primary"
+                  }`}
               >
-                {link.label}
+                {active && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full bg-primary/15"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span className="relative">{link.label}</span>
               </a>
             );
           })}
@@ -78,7 +82,33 @@ export function Nav() {
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
           >
-            {menuOpen ? <X size={16} /> : <Menu size={16} />}
+            <AnimatePresence>
+              {menuOpen && (
+                <motion.nav
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="glass-card overflow-hidden border-t px-6 lg:hidden"
+                >
+                  <div className="flex flex-col gap-1 py-3">
+                    {navLinks.map((link, i) => (
+                      <motion.a
+                        key={link.id}
+                        href={`#${link.id}`}
+                        onClick={() => setMenuOpen(false)}
+                        initial={{ opacity: 0, x: -12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.05 * i }}
+                        className="rounded-lg px-2 py-2 text-sm text-text-secondary hover:bg-primary/10 hover:text-text-primary"
+                      >
+                        {link.label}
+                      </motion.a>
+                    ))}
+                  </div>
+                </motion.nav>
+              )}
+            </AnimatePresence>
           </button>
         </div>
       </div>

@@ -121,3 +121,43 @@ body {
     0 12px 40px -12px color-mix(in srgb, var(--primary) 45%, transparent);
   transform: translateY(-3px);
 }
+
+/* ── Spotlight (cursor-following glow inside cards) ─────────────────── */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--secondary) 14%, transparent),
+    transparent 60%
+  );
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────── */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(30px, -20px, 0) scale(1.08); }
+}
+.avatar-ring {
+  background: conic-gradient(from 0deg, var(--secondary), var(--primary), var(--accent), var(--secondary));
+  animation: spin-slow 8s linear infinite;
+}
+.hero-glow {
+  animation: drift 14s ease-in-out infinite;
+}

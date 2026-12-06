@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { profile } from "@/lib/data";
 import "./globals.css";
+import { MotionProvider } from "@/components/MonitorProvider";
+import {ScrollProgress} from "@/components/ScrollProgress";
 
 export const metadata: Metadata = {
   title: `${profile.name} | Full-Stack Developer Intern`,
@@ -24,7 +26,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <MotionProvider>
+          <ScrollProgress />
+          {children}
+        </MotionProvider>
+      </body>
     </html>
   );
 }

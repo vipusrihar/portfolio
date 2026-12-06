@@ -2,12 +2,13 @@
 
 import { useState, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
-import { Send, Loader2, Mail, MapPin, Download } from "lucide-react";
+import { Send, Loader2, Mail, MapPin, Download, CheckCircle2, AlertCircle } from "lucide-react";
 import { emailjsConfig, profile } from "@/lib/data";
 import { withBasePath } from "@/lib/basePath";
 import { SectionHeader } from "./SectionHeader";
 import { Reveal } from "./Reveal";
 import { GithubIcon, LinkedinIcon, MediumIcon, HackerrankIcon } from "./icons";
+import { motion, AnimatePresence } from "framer-motion";
 
 const socialIcons: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   github: GithubIcon,
@@ -140,14 +141,23 @@ export function Contact() {
                 )}
               </button>
 
-              {status.state !== "idle" && status.state !== "sending" && (
-                <p
-                  role="status"
-                  className={`text-xs ${status.state === "success" ? "text-secondary" : "text-amber-400"}`}
-                >
-                  {status.message}
-                </p>
-              )}
+              <AnimatePresence mode="wait">
+                {status.state !== "idle" && status.state !== "sending" && (
+                  <motion.p
+                    key={status.state + status.message}
+                    role="status"
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 8 }}
+                    transition={{ duration: 0.25 }}
+                    className={`flex items-center gap-1.5 text-xs ${status.state === "success" ? "text-secondary" : "text-amber-400"
+                      }`}
+                  >
+                    {status.state === "success" ? <CheckCircle2 size={14} /> : <AlertCircle size={14} />}
+                    {status.message}
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </div>
           </form>
         </Reveal>
