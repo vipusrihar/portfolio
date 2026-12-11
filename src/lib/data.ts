@@ -19,7 +19,7 @@ export const profile = {
   university: "University of Kelaniya",
   gpa: "3.7370",
   location: "Sri Lanka",
-  email: "vipusrihar@gmail.com",
+  email: "vipusasriharan@gmail.com",
   resumeUrl: "/VIPUSA_SRIHARAN_CV.pdf",
   avatarUrl: "/images/profile.jpeg",
   githubUsername: "vipusrihar",
